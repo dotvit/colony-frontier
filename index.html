@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Колония: Рубеж — Прототип</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Верхняя панель ресурсов -->
+        <header id="top-bar">
+            <div class="res-group">
+                <div class="res-item" title="Металл (добывается дронами)">
+                    <span class="res-icon metal">⚙</span>
+                    <span id="res-metal">300</span>
+                </div>
+                <div class="res-item" title="Энергокристаллы (добываются дронами)">
+                    <span class="res-icon crystal">💎</span>
+                    <span id="res-crystal">100</span>
+                </div>
+                <div class="res-item" title="Биомасса (выпадает с жуков)">
+                    <span class="res-icon bio">🧬</span>
+                    <span id="res-bio">0</span>
+                </div>
+            </div>
+
+            <div class="wave-panel">
+                <div class="wave-title">ВОЛНА <span id="wave-num">1</span></div>
+                <div class="wave-bar-bg">
+                    <div id="wave-progress" class="wave-bar-fill"></div>
+                </div>
+                <button id="btn-next-wave" class="mini-btn" title="Вызвать волну досрочно (+бонус)">⚡ Атака</button>
+            </div>
+
+            <div class="zoom-controls">
+                <button id="btn-zoom-in" class="icon-btn">+</button>
+                <button id="btn-zoom-out" class="icon-btn">−</button>
+            </div>
+        </header>
+
+        <!-- Контекстное окно (Прокачка здания или Покупка сектора) -->
+        <div id="context-card" class="hidden">
+            <div class="card-header">
+                <h3 id="ctx-title">Турель «Вулкан»</h3>
+                <span id="ctx-level" class="badge">Ур. 1</span>
+                <button id="ctx-close" class="close-btn">✕</button>
+            </div>
+            <p id="ctx-desc" class="ctx-desc">Автоматическая скорострельная турель.</p>
+            <div id="ctx-stats" class="ctx-stats"></div>
+            <div class="ctx-actions">
+                <button id="ctx-action-btn" class="primary-btn">Улучшить</button>
+                <button id="ctx-sell-btn" class="danger-btn">Снести</button>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div id="toast-container"></div>
+
+        <!-- Нижняя панель строительства и орбитальной поддержки -->
+        <footer id="bottom-bar">
+            <div class="build-menu">
+                <button class="build-btn" data-type="wall">
+                    <span class="b-icon">🧱</span>
+                    <span class="b-name">Стена</span>
+                    <span class="b-cost">⚙ 20</span>
+                </button>
+                <button class="build-btn" data-type="turret_mg">
+                    <span class="b-icon">🔫</span>
+                    <span class="b-name">Вулкан</span>
+                    <span class="b-cost">⚙ 60</span>
+                </button>
+                <button class="build-btn" data-type="turret_laser">
+                    <span class="b-icon">⚡</span>
+                    <span class="b-name">Лазер</span>
+                    <span class="b-cost">⚙ 100 💎 30</span>
+                </button>
+                <button class="build-btn" data-type="hangar">
+                    <span class="b-icon">🛸</span>
+                    <span class="b-name">Ангар</span>
+                    <span class="b-cost">⚙ 120 💎 40</span>
+                </button>
+            </div>
+
+            <div class="orbital-menu">
+                <button id="btn-orb-drop" class="orb-btn drop-btn">
+                    <span>📦 Сброс</span>
+                    <small id="cd-drop">Готов</small>
+                </button>
+                <button id="btn-orb-strike" class="orb-btn strike-btn">
+                    <span>☄ Удар</span>
+                    <small id="cd-strike">Готов</small>
+                </button>
+            </div>
+        </footer>
+
+        <!-- Экран поражения -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-box">
+                <h2>КОЛОНИЯ ПАЛА</h2>
+                <p>Вы продержались до <strong id="final-wave">1</strong> волны.</p>
+                <button id="btn-restart" class="primary-btn">Новая высадка</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
